@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "AI Studio LaTeX Copier",
+  "version": "1.0",
+  "description": "点击 AI Studio (Gemini) 对话中的数学公式即可自动复制 LaTeX 源码。",
+  "permissions": [
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://aistudio.baidu.com/aistudio/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://aistudio.baidu.com/aistudio/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}

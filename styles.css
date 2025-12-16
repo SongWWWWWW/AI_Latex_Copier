@@ -1,0 +1,76 @@
+/* --- 原有的公式样式 --- */
+mjx-container, .katex, .MathJax {
+    cursor: copy !important;
+    transition: opacity 0.2s;
+}
+mjx-container:hover, .katex:hover, .MathJax:hover {
+    opacity: 0.7;
+}
+
+/* --- 提示框样式 (保持不变) --- */
+#latex-copy-toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 10000;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+#latex-copy-toast.show {
+    opacity: 1;
+}
+
+/* --- 新增：侧边复制按钮样式 --- */
+
+/* 确保父容器是相对定位，以便按钮绝对定位 */
+.ms-message-content, .turn-content { 
+    position: relative !important; 
+    overflow: visible !important; /* 防止按钮被切掉 */
+}
+
+.ai-studio-copy-btn {
+    position: absolute;
+    left: -40px; /* 定位到左侧外部 */
+    top: 0;
+    width: 30px;
+    height: 30px;
+    background-color: transparent;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.2s;
+    background-color: #fff;
+    z-index: 100;
+    opacity: 0; /* 默认隐藏，鼠标移过去才显示，或者你可以设为1常显 */
+}
+
+/* 只有当鼠标悬停在对话框区域时，才显示按钮，保持界面整洁 */
+/* 你也可以去掉这个hover，让按钮一直显示 */
+div:hover > .ai-studio-copy-btn {
+    opacity: 1;
+}
+
+.ai-studio-copy-btn:hover {
+    background-color: #f0f0f0;
+    color: #1a73e8;
+    border-color: #1a73e8;
+    transform: scale(1.1);
+}
+
+.ai-studio-copy-btn svg {
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
